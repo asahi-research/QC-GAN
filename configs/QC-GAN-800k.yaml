@@ -1,0 +1,95 @@
+# Speech Enhancement Training Configuration for QuaternionGenerator v2
+# PESQ-Optimized version with improved loss functions for perceptual quality
+
+# Dataset paths - VoiceBank-DEMAND Dataset
+data:
+  train:
+    clean_dir: ./data/VoiceBank-DEMAND-16k/clean_trainset_28spk_wav
+    noisy_dir: ./data/VoiceBank-DEMAND-16k/noisy_trainset_28spk_wav
+  val:
+    clean_dir: ./data/VoiceBank-DEMAND-16k/clean_testset_wav
+    noisy_dir: ./data/VoiceBank-DEMAND-16k/noisy_testset_wav
+
+# Audio processing
+audio:
+  sample_rate: 16000
+  segment_length: 32000  # 2 second at 16kHz - Training segment length
+  n_fft: 400
+  hop_length: 100
+
+# Generator model configuration
+model:
+  # Encoder settings (DenseNet-style)
+  encoder:
+    in_channels: 4  # Quaternion input (r=0, i=mag, j=real, k=imag)
+    num_blocks: 4  # Number of dense blocks
+    growth_rate: 64  # Growth rate per block
+    dilations: [1, 2, 4, 8]  # Dilation factors for each block
+    kernel_size: [3, 3]  # Kernel size for convolutions
+    downsample_freq: true  # Downsample frequency dimension
+    use_gate: true  # Enable gate for better performance
+    compression: 0.5  # Transition layer compression factor
+    output_channels: 64  # Output channel adjustment (must be divisible by 4)
+
+  # Bottleneck settings (Conformer)
+  bottleneck:
+    enabled: true
+    n_heads: 4
+    n_layers: 4
+    conv_kernel_size: 31
+    dropout: 0.1
+
+  # MaskDecoder settings (magnitude mask estimation)
+  mask_decoder:
+    num_channel: 64
+    kernel_size: [3, 3]
+    dilations: [1, 2, 4, 8]
+    dropout: 0.0
+    sub_pixel_kernel: [1, 3]
+    sub_pixel_r: 2
+
+  # ComplexDecoder settings (complex residual estimation)
+  complex_decoder:
+    num_channel: 64
+    kernel_size: [3, 3]
+    dilations: [1, 2, 4, 8]
+    dropout: 0.0
+    sub_pixel_kernel: [1, 3]
+    sub_pixel_r: 2
+
+# Loss configuration
+loss:
+  weights:
+    complex_l1: 0.1  # Real/Imag MSE loss
+    mag: 0.9         # Magnitude MSE loss
+    time_l1: 0.2     # L1 (time domain loss)
+    gan: 0.05        # GAN loss (Metric Discriminator)
+    pesq: 0.05       # PESQ loss (perceptual quality)
+
+# Training configuration
+training:
+  batch_size: 4
+  num_epochs: 100
+  grad_clip: 1.0
+  generator_lr: 0.0005
+  discriminator_lr: 0.001
+  betas: [0.5, 0.999]
+
+  scheduler:
+    decay_epoch: 30
+    gamma: 0.5
+
+# System configuration
+system:
+  num_workers: 8
+  pin_memory: true
+
+# Checkpointing
+checkpoint:
+  output_dir: ./checkpoints/quaternion_comformer_08M_tay_2
+  save_interval: 10
+  save_best: true
+
+# Logging
+logging:
+  log_interval: 1

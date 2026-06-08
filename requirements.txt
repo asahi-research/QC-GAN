@@ -1,0 +1,28 @@
+# Cython must be installed before `pesq` (it is a build dependency).
+# Run: pip install Cython  &&  pip install -r requirements.txt
+Cython
+
+# Deep learning
+torch
+torchaudio
+tensorboard
+
+# Numerics / data
+numpy
+scipy
+pandas
+natsort
+
+# Audio I/O and DSP
+librosa
+soundfile
+
+# Speech-enhancement metrics and losses
+pesq          # PESQ metric
+pystoi        # STOI / ESTOI metric
+torch-pesq    # differentiable PESQ loss (models/loss.py)
+
+# Config, plotting, progress
+PyYAML
+matplotlib
+tqdm

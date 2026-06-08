@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Dataset (download separately, see README)
+data/
+
+# Training / inference outputs
+inference_results/
+enhanced/
+runs/
+*.log
+checkpoints/quaternion_comformer*/
+**/tensorboard/
+
+# Released pretrained models are tracked explicitly; keep them
+!checkpoints/QC-GAN-35k/
+!checkpoints/QC-GAN-800k/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
