@@ -1,28 +1,36 @@
-# Cython must be installed before `pesq` (it is a build dependency).
-# Run: pip install Cython  &&  pip install -r requirements.txt
+# Verified environment: Python 3.10–3.13, NVIDIA GPU with CUDA 12.6.
+# The versions below are the exact set this code was verified against.
+#
+# Cython is a build-time dependency of `pesq` and must be installed FIRST:
+#     pip install Cython
+#     pip install -r requirements.txt
 Cython
 
-# Deep learning
-torch
-torchaudio
-tensorboard
+# Deep learning.
+# Verified with the CUDA 12.6 builds torch==2.10.0+cu126 / torchaudio==2.10.0+cu126.
+# PyTorch >= 2.2 is required (the training script uses the TORCH_NCCL_* env vars).
+# For a different CUDA toolkit, install the matching build from
+# https://pytorch.org/get-started/locally/ instead of the lines below.
+torch==2.10.0
+torchaudio==2.10.0
+tensorboard==2.20.0
 
 # Numerics / data
-numpy
-scipy
-pandas
-natsort
+numpy==2.3.5
+scipy==1.17.1
+pandas==2.3.3
+natsort==8.4.0
 
 # Audio I/O and DSP
-librosa
-soundfile
+librosa==0.11.0
+soundfile==0.13.1
 
 # Speech-enhancement metrics and losses
-pesq          # PESQ metric
-pystoi        # STOI / ESTOI metric
-torch-pesq    # differentiable PESQ loss (models/loss.py)
+pesq==0.0.4        # PESQ metric (needs Cython at build time)
+pystoi==0.4.1      # STOI / ESTOI metric
+torch-pesq==0.1.2  # differentiable PESQ loss (models/loss.py)
 
 # Config, plotting, progress
-PyYAML
-matplotlib
-tqdm
+PyYAML==6.0.3
+matplotlib==3.10.8
+tqdm==4.67.1

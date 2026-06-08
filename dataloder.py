@@ -114,7 +114,10 @@ def load_dataloader(batch_size=4, n_cpu=4, cut_len=16000*2):
     Returns:
         train_loader, test_loader
     """
-    torchaudio.set_audio_backend("sox_io")
+    # `set_audio_backend` was removed in torchaudio >= 2.1 (the backend is now
+    # selected automatically), so only call it when it is still available.
+    if hasattr(torchaudio, "set_audio_backend"):
+        torchaudio.set_audio_backend("sox_io")
 
     clean_train_dir = os.path.join(DATA_ROOT, "clean_trainset_28spk_wav")
     noisy_train_dir = os.path.join(DATA_ROOT, "noisy_trainset_28spk_wav")

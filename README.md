@@ -1,5 +1,7 @@
 # QC-GAN: A Parameter-Efficient Quaternion Conformer GAN for High-Fidelity Speech Enhancement
 
+> 📄 **Interspeech 2026 — Long Paper Track** · 
+
 Official implementation of **QC-GAN**, a parameter-efficient speech-enhancement
 framework that combines a **Quaternion Conformer** generator with
 **MetricGAN**-based training.
@@ -62,8 +64,8 @@ QC-GAN/
 │   ├── quaternion_ops.py
 │   └── quaternion_attention.py
 ├── configs/
-│   ├── QC-GAN-800k.yaml     # Base model (~0.89M params)
-│   └── QC-GAN-35k.yaml      # Tiny model (35K params)
+│   ├── QC-GAN-800k.yaml      # Base model (~0.89M params)
+│   └── QC-GAN-35k.yaml       # Tiny model (35K params)
 ├── checkpoints/
 │   ├── QC-GAN-35k/best.pt    # Pretrained Tiny model  (PESQ 3.24)
 │   └── QC-GAN-800k/best.pt   # Pretrained Base model  (PESQ 3.49)
@@ -71,8 +73,6 @@ QC-GAN/
 ```
 
 ## Installation
-
-The code is tested with Python 3.10+ and PyTorch with CUDA (training requires a GPU; single-file inference also runs on CPU).
 
 ```bash
 git clone https://github.com/asahi-research/QC-GAN.git
@@ -85,6 +85,21 @@ python -m venv .venv && source .venv/bin/activate
 pip install Cython
 pip install -r requirements.txt
 ```
+
+**Verified environment.** The code was verified end-to-end against:
+
+| Component   | Version                                    |
+| ----------- | ------------------------------------------ |
+| OS          | Linux                                      |
+| Python      | 3.13 (compatible with 3.10–3.13)           |
+| PyTorch     | 2.10.0 + CUDA 12.6 (requires **>= 2.2**)   |
+| torchaudio  | 2.10.0                                     |
+| GPU         | NVIDIA, CUDA 12.6 (paper used A100 80GB)   |
+
+- **Training requires at least one NVIDIA GPU** — it uses `DistributedDataParallel` with the NCCL backend (one process per GPU). There is no CPU training path.
+- **Inference** runs on a single GPU or on CPU (`--device cpu`).
+- For a different CUDA toolkit, install the matching `torch` / `torchaudio` build from
+  <https://pytorch.org/get-started/locally/>.
 
 ## Dataset preparation
 
@@ -109,7 +124,7 @@ and pass `--test_dir` (inference).
 Two pretrained generators are provided in `checkpoints/`:
 
 | Checkpoint            | Config             | Params  | 
-| --------------------- | ------------------ | ------- |
+| --------------------- | ------------------ | ------- | 
 | `QC-GAN-35k/best.pt`  | `QC-GAN-35k.yaml`  | 35,341  | 
 | `QC-GAN-800k/best.pt` | `QC-GAN-800k.yaml` | 888,390 | 
 
@@ -220,7 +235,19 @@ the script to profile a different configuration.
 MACs are real-valued; for QC-GAN the value in parentheses is the quaternion-MAC
 count of the parametrized layers (1 qMAC = 16 real MACs).
 
+## Citation
 
+This work is published in the **Interspeech 2026 Long Paper Track**
+([paper PDF](QC-GAN_Interspeech2026.pdf)). If you find it useful, please cite:
+
+```bibtex
+@inproceedings{yamauchi2026qcgan,
+  title     = {QC-GAN: A Parameter-Efficient Quaternion Conformer GAN for High-Fidelity Speech Enhancement},
+  author    = {Yamauchi, Shogo and Tamori, Hideaki and Sakai, Makoto and Yamano, Yosuke and Nitta, Tohru},
+  booktitle = {Proc. Interspeech 2026 (Long Paper Track)},
+  year      = {2026}
+}
+```
 
 ## Acknowledgements
 
